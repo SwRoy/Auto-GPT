@@ -4,3 +4,7 @@ node_modules
 .data
 next-env.d.ts
 *.tsbuildinfo
+
+# Python ignore rules above must not hide the Node app
+!lib/
+!package-lock.json
