@@ -1,0 +1,5 @@
+[
+  { "code": "DEMO-CLINIC", "name": "Demo Veterinary Clinic", "kind": "clinic", "discountPct": 0.1, "commissionPct": 0.15, "memorialSetting": true },
+  { "code": "DEMO-SHELTER", "name": "Demo Shelter Adoption Desk", "kind": "shelter", "discountPct": 0.1, "commissionPct": 0.0, "memorialSetting": false },
+  { "code": "DEMO-GROOMER", "name": "Demo Groomer", "kind": "groomer", "discountPct": 0.1, "commissionPct": 0.15, "memorialSetting": false }
+]

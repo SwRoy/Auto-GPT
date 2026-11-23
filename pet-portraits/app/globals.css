@@ -1,0 +1,28 @@
+:root { --bg:#faf7f2; --fg:#2b261f; --muted:#6f6558; --card:#fff; --line:#e6dfd3; --accent:#6b5b45; --accent-fg:#fff; --warn:#8a5a00; --ok:#2f6b3a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1c1915; --fg:#efe9df; --muted:#b3a897; --card:#26221c; --line:#3a342b; --accent:#c9b28c; --accent-fg:#1c1915; --warn:#e0b050; --ok:#7cc48a; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, -apple-system, Segoe UI, sans-serif; }
+main { max-width:960px; margin:0 auto; padding:24px 16px 64px; }
+h1,h2,h3 { font-family: Georgia, 'Times New Roman', serif; font-weight:500; line-height:1.2; }
+h1 { font-size:2.1rem; margin:.4em 0; }
+a { color:var(--accent); }
+.muted { color:var(--muted); }
+.grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+.btn { display:inline-block; background:var(--accent); color:var(--accent-fg); border:0; border-radius:8px; padding:10px 16px; font-size:1rem; cursor:pointer; text-decoration:none; }
+.btn[disabled] { opacity:.5; cursor:not-allowed; }
+.btn.secondary { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+label { display:block; margin:12px 0 4px; font-weight:600; }
+input[type=text], select { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--fg); font-size:1rem; }
+.warn { color:var(--warn); } .ok { color:var(--ok); }
+.styles { display:flex; flex-wrap:wrap; gap:8px; }
+.styles button { border:1px solid var(--line); background:var(--card); color:var(--fg); padding:8px 12px; border-radius:20px; cursor:pointer; }
+.styles button[aria-pressed=true] { border-color:var(--accent); outline:2px solid var(--accent); }
+.preview img { width:100%; max-width:420px; border-radius:8px; border:1px solid var(--line); }
+table { border-collapse:collapse; width:100%; font-size:.9rem; }
+th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+.scroll { overflow-x:auto; }
+header.site { border-bottom:1px solid var(--line); } header.site div { max-width:960px; margin:0 auto; padding:14px 16px; display:flex; justify-content:space-between; }
+.badge { font-size:.75rem; padding:2px 8px; border-radius:10px; border:1px solid var(--line); }
+@media print { header.site, .noprint { display:none; } body { background:#fff; color:#000; } }
