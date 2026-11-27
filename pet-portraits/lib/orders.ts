@@ -21,12 +21,14 @@ export interface Order {
   stripeSessionId?: string;
   fulfillment?: { mode: string; externalId?: string; note: string };
   mock: boolean;
+  prepaidCode?: string;
 }
 
 export async function createOrder(input: Pick<Order, 'skuId' | 'previewId' | 'styleId' | 'petName' | 'dates' | 'buyerRole' | 'partnerCode'>, mock: boolean): Promise<Order> {
   const sku = getSku(input.skuId);
   const partner = findPartner(input.partnerCode);
-  const c = contribution(sku, { discountPct: partner?.discountPct, commissionPct: partner?.commissionPct });
+  // Prepaid clinic codes are already paid at wholesale: no partner discount or commission on top.
+  const c = sku.line === 'b2b' ? contribution(sku, { prepaid: true }) : contribution(sku, { discountPct: partner?.discountPct, commissionPct: partner?.commissionPct });
   const order: Order = {
     ...input,
     partnerCode: partner?.code ?? null,

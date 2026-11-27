@@ -14,6 +14,8 @@ A working build of the partner-first AI pet portrait business from the "EverTile
 | Checkout | Stripe Checkout with partner pricing and US shipping; idempotent signed webhook | `app/api/checkout`, `app/api/webhook` |
 | Fulfillment | Printful order API (drafts by default); tiles queued for manual GearLaunch; digital delivered instantly | `lib/fulfill.ts`, `lib/printful.ts` |
 | Partners | QR link `/p/CODE` (30-day attribution), printable cards with passive memorial wording | `app/p`, `app/partners` |
+| Clinic prepaid codes | Code packs per clinic, printable sheet, single-use redemption with no payment step | `lib/prepaid.ts`, `/redeem`, `/admin/codes` |
+| Partner payouts | Commission per partner per month, CSV export, 1099 flag at $600 a year | `lib/payouts.ts`, `/admin` |
 | Operations | Integration status, unit economics after CAC, channel attribution, orders | `/admin?token=…` |
 | Grief-safe | No abandoned-cart, review or marketing emails. One shipping notice only | by design |
 
@@ -25,14 +27,15 @@ Each integration runs in a labelled **mock mode** until its key is set, so the w
 npm install
 cp .env.example .env.local   # optional: add keys
 npm run dev                  # http://localhost:3000, admin at /admin (open in dev)
-npm test                     # 20 tests: economics reproduce the report to the cent; webhook path
+npm test                     # 28 tests: economics to the cent, webhook, prepaid codes, payouts
 ```
 
 ## Verified
 
 - Every contribution figure matches the report to the cent: $34.59, $44.58, $25.38, $42.74, $24.00 and $11.19.
-- 20 unit and webhook tests pass. 23 end-to-end browser checks pass on the production build:
+- 28 unit and integration tests pass. 40 end-to-end browser checks pass on the production build:
   - memorial, partner, digital and tile flows
+  - clinic code pack, redemption, one-use enforcement
   - admin gating
   - path traversal blocked
   - direct purchase of the B2B SKU blocked

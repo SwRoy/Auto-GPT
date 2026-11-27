@@ -2,10 +2,11 @@
 import { useState } from 'react';
 import { checkPhoto, PhotoCheck } from '@/lib/photoCheck';
 
-interface Props { sku: { id: string; line: string; maxPhotos: number; needed: number }; styles: { id: string; name: string }[]; }
+interface Props { sku: { id: string; line: string; maxPhotos: number; needed: number }; styles: { id: string; name: string }[]; prepaidCode?: string; }
 
-export default function CreateFlow({ sku, styles }: Props) {
-  const memorial = sku.line === 'memorial' || sku.id.includes('rainbow');
+export default function CreateFlow({ sku, styles, prepaidCode }: Props) {
+  const memorial = sku.line === 'memorial' || sku.id.includes('rainbow') || !!prepaidCode;
+  const [address, setAddress] = useState({ name: '', address1: '', address2: '', city: '', state: '', zip: '', email: '' });
   const [files, setFiles] = useState<File[]>([]);
   const [checks, setChecks] = useState<PhotoCheck[]>([]);
   const [petName, setPetName] = useState('');
@@ -41,9 +42,11 @@ export default function CreateFlow({ sku, styles }: Props) {
   }
 
   async function checkout() {
-    setError(''); setBusy('Opening secure checkout…');
+    setError(''); setBusy(prepaidCode ? 'Placing your order…' : 'Opening secure checkout…');
     try {
-      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ skuId: sku.id, previewId: preview!.previewId, styleId, petName, dates, buyerRole }) });
+      const r = prepaidCode
+        ? await fetch('/api/redeem', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: prepaidCode, previewId: preview!.previewId, styleId, petName, dates, address }) })
+        : await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ skuId: sku.id, previewId: preview!.previewId, styleId, petName, dates, buyerRole }) });
       const j = await r.json(); if (!r.ok) throw new Error(j.error); window.location.href = j.url;
     } catch (e) { setError((e as Error).message); setBusy(''); }
   }
@@ -75,9 +78,17 @@ export default function CreateFlow({ sku, styles }: Props) {
           <img src={preview.url} alt="Portrait preview" />
           {preview.mock && <p className="warn">Test preview: the AI service is not connected yet.</p>}
           <p className="muted">Not quite right? Choose another style or try again ({preview.remaining} versions left). If the coat color or markings are off, we will fix it by hand after you order, free.</p>
-          {memorial && (<><label htmlFor="role">Who is this for?</label>
+          {prepaidCode && (
+            <div>
+              <h3>Where should we send it?</h3>
+              {([['name', 'Full name'], ['address1', 'Street address'], ['address2', 'Apartment, suite (optional)'], ['city', 'City'], ['state', 'State (e.g. NY)'], ['zip', 'ZIP code'], ['email', 'Email for the shipping notice (optional)']] as const).map(([k, l]) => (
+                <div key={k}><label htmlFor={`a-${k}`}>{l}</label><input id={`a-${k}`} type="text" value={address[k]} onChange={(e) => setAddress({ ...address, [k]: e.target.value })} /></div>
+              ))}
+            </div>
+          )}
+          {memorial && !prepaidCode && (<><label htmlFor="role">Who is this for?</label>
             <select id="role" value={buyerRole} onChange={(e) => setBuyerRole(e.target.value as 'owner' | 'gift')}><option value="owner">My own companion</option><option value="gift">A sympathy gift for someone else</option></select></>)}
-          <p><button className="btn" disabled={!!busy} onClick={checkout}>Order this portrait</button></p>
+          <p><button className="btn" disabled={!!busy} onClick={checkout}>{prepaidCode ? 'Send my portrait' : 'Order this portrait'}</button></p>
         </div>
       )}
     </div>

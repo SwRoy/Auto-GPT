@@ -16,10 +16,10 @@ To test real API calls from the cloud session, these hosts must be allowed: `gen
 ## B. Engineering still to do (owner: me, once A is decided)
 
 1. **Durable storage.** Files and orders sit on local disk (`.data/`), which serverless hosts wipe. Move to S3 or R2 plus Postgres once the host is chosen.
-2. **Prepaid clinic codes.** The redemption flow is not built: code generation, single-use redemption, and $0 checkout.
+2. ~~Prepaid clinic codes.~~ **Built.** Admin creates a code pack per clinic and prints a sheet of passive cards with QR codes. Families redeem at `/redeem` with no payment step. Each code works once, even under simultaneous requests, and failed attempts do not use it up.
 3. **Shipping email.** This is the one allowed customer email. It needs an email provider such as Postmark or Resend.
 4. **Hand re-proof queue.** Customers are promised a free fix of coat color or markings, but there is no admin action for it yet.
-5. **Partner payout report.** Commission owed per partner per month. 1099 forms are needed above $600 a year.
+5. ~~Partner payout report.~~ **Built.** Commission owed per partner per month in admin, with a CSV export and a flag when a partner reaches $600 in a year (1099).
 6. **Tiles.** GearLaunch has no public order API, so tile orders are placed by hand. Prodigi has an API but needs an account quote.
 
 ## C. Business and legal (owner: you)
